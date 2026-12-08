@@ -9,9 +9,7 @@
 <div class="container">
     <h3>Bienvenidos a la página Create (Formulario de crear cursos)</h1>
 
-        {{-- El metodo action utiliza el metodo route para mandar el contenido de los campos de tipo
-        input identificados con el atributo name del html al metodo dataFormCursos del controlador que se encarga
-        de procesar los datos y guardarlos en la base de datos por medio del metodo save() --}}
+        {{-- El Atributo html  action utiliza el metodo route para mandar el contenido de los campos de tipo  input identificados con el atributo name del html al metodo dataFormCursos del controlador que se encarga de procesar los datos y guardarlos en la base de datos por medio del metodo save() --}}
         <form action="{{route('cursos.dataFormCursos')}}" method="POST">
        {{-- Formulario de Cusrsos  --}}
             @csrf

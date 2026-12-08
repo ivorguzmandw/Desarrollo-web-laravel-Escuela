@@ -38,7 +38,7 @@ Route::controller(CursoController::class)->group(function(){
     Route::get('cursos/{id}/edit', 'edit')->name("cursos.edit");
 
     // El metodo put en laravel se utiliza para actualizar un recurso existente en el servidor. En este caso, la ruta Route::put('cursos/{id}/', 'update') define una ruta que acepta solicitudes HTTP PUT para actualizar un curso específico identificado por su ID en la base de datos. Cuando se envía una solicitud PUT a esta ruta, se invoca el método update() del CursoController, que se encarga de procesar los datos enviados y actualizar el curso correspondiente en la base de datos. Esta ruta es útil para manejar la lógica de actualización de cursos en la aplicación. En este caso como se menciona  la ctualización en la base de datos. 
-    Route::put('cursos/{id}/', 'update')->name("cursos.update");
+    Route::put('cursos/{id}', 'update')->name('cursos.update');
    
 });
 

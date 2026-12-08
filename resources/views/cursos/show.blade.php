@@ -6,6 +6,7 @@
 
 
 @section("content")
+<h3>Bienvenidos a la página show (Muetra descripcion del curso)</h1>
     <p> Nuestro curso de: <strong>{{ is_object($elcurso) ? $elcurso->nombre : $elcurso }}</strong></p>
     <a href="{{ route("cursos.index") }}"> Página Principal</a>
 

@@ -1,9 +1,7 @@
-{{-- Esta vista Blade muestra la página principal del listado de cursos. Extiende la plantilla
-general`layouts.plantilla` y reemplaza las secciones `title` y `content`.
+{{-- Esta vista Blade muestra la página principal del listado de cursos. Extiende la plantilla general`layouts.plantilla` y reemplaza las secciones `title` y `content`.
 
 El enlace `Crear Cursos` utiliza `route("cursos.create")` para generar la URL de la ruta denominada `cursos.create`.
-Dentro del bucle, cada curso se muestra con su propiedad `nombre`. El enlace `Ver Detalles` llama a
-`route("cursos.show", $curso)`, permitiendo que Laravel incluya automáticamente el identificador del curso en la URL.
+Dentro del bucle, cada curso se muestra con su propiedad `nombre`. El enlace `Ver Detalles` llama a route("cursos.show", $curso)`, permitiendo que Laravel incluya automáticamente el identificador del curso en la URL.
 
 Finalmente, `{{ $cursos->links() }}` genera los controles de paginación correspondientes a la colección recibida por la
 vista. Las dobles llaves `{{ }}` muestran el resultado en el HTML y Blade las procesa antes de enviar la página al

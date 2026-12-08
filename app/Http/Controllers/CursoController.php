@@ -34,13 +34,13 @@ class CursoController extends Controller
     // Por medio de la  variable $request la clase Request se reciben los datos del formulario y el metodo dataFormCursos se utiliza para procesarlos y guardarlos en la base de datos Gracias al objeto Request y el modelo Curso  laravel por medio de su ORM Eloquent realza las operaciones SQL de base de datos tras banbalinas.
     public function dataFormCursos(Request $request)
     {
-        // return $request; // devuelve todos los datos del formulario 
+        return $request; // devuelve todos los datos del formulario 
         $curso = new Curso;
         // return $curso; // devuelve todos los datos del objeto curso antes de poblarlo por medio del modelo 
         $curso->nombre = $request->in_nombre;
         $curso->descripcion = $request->in_descripcion;
         $curso->categoria = $request->in_categoria;
-       //$curso->save(); // salva el modelo en la base de datos
+        //$curso->save(); // salva el modelo en la base de datos
         return $curso; // devuelve todos los datos del objeto curso despues de poblarlo por medio del modelo 
         return redirect()->route('cursos.show', $curso->id); // redirecciona a la ruta show del curso creado
     }
@@ -50,7 +50,7 @@ class CursoController extends Controller
     {
         // el metodo find() busca un registro por su ID en la base de datos y si no lo encuentra, devuelve null.
         // $curso =Curso::find($id);
-        
+
         // El metodo findOrFail() busca un registro por su ID en la base de datos y si no lo encuentra, lanza una excepción que genera una respuesta de error 404 (Not Found).
         $curso = Curso::findOrFail($id);
 
@@ -73,12 +73,24 @@ class CursoController extends Controller
 
     public function edit(int $id)
     {
+        
+        /*// El metodo  findOrFail() busca un registro por su ID en la base de datos y si no lo encuentra, lanza una excepción que genera una respuesta de error 404 (Not Found). $curso = Curso::findOrFail($id); */
+
         // El metodo  findOrFail() busca un registro por su ID en la base de datos y si no lo encuentra, lanza una excepción que genera una respuesta de error 404 (Not Found).
-        $curso = Curso::findOrFail($id); 
+        $elcurso = Curso::findOrFail($id);
+
+        // El metodo compact crea un array asociativo a partir de las variables pasadas como argumentos. En este caso, compact('elcurso') crea un array con la clave 'elcurso' y el valor de la variable $curso. Esto permite pasar los datos del curso a la vista 'cursos.edit' de manera más concisa y legible.  
+        return view('cursos.edit', compact('elcurso'));
         return view('cursos.edit', ['elcurso' => $curso]);
-        return view('cursos.edit', compact('curso'));
         return $curso;
-        // 
+    }
+
+    public function update(Request $request, int $id)
+    {
+       $curso= Curso::findOrFail($id);
+       //$curso= Curso::$encrypter->decrypt($id);
+       return $request->all(); // devuelve todos los datos del formulario 
+        return $curso; // devuelve todos los datos del formulario 
+
     }
 }
- 
