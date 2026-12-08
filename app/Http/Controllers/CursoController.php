@@ -73,7 +73,7 @@ class CursoController extends Controller
 
     public function edit(int $id)
     {
-        
+
         /*// El metodo  findOrFail() busca un registro por su ID en la base de datos y si no lo encuentra, lanza una excepción que genera una respuesta de error 404 (Not Found). $curso = Curso::findOrFail($id); */
 
         // El metodo  findOrFail() busca un registro por su ID en la base de datos y si no lo encuentra, lanza una excepción que genera una respuesta de error 404 (Not Found).
@@ -87,9 +87,15 @@ class CursoController extends Controller
 
     public function update(Request $request, int $id)
     {
-       $curso= Curso::findOrFail($id);
-       //$curso= Curso::$encrypter->decrypt($id);
-       return $request->all(); // devuelve todos los datos del formulario 
+        $curso = Curso::findOrFail($id);
+        //$curso= Curso::$encrypter->decrypt($id);
+        $curso->nombre = $request->in_nombre;
+        $curso->descripcion = $request->in_descripcion;
+        $curso->categoria = $request->in_categoria;
+        $curso->save(); // salva el modelo en la base de datos
+        return redirect()->route('cursos.show', $curso->id); // redirecciona a la ruta show del curso Modificdo
+        return $curso; // devuelve todos los datos del objeto curso despues de poblarlo por medio del modelo 
+        return $request->all(); // devuelve todos los datos del formulario 
         return $curso; // devuelve todos los datos del formulario 
 
     }
