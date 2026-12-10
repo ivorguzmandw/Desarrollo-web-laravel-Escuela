@@ -65,9 +65,9 @@ class CursoController extends Controller
 
             // se realiza en forma local solo dentr del formulario que invoque este metodo por medio de su atributo name, en este caso el formulario de cursos.blade.php
             [
-                'in_nombre' => 'nombre del curso',
-                'in_descripcion' => 'descripción del curso',
-                'in_categoria' => 'categoría del curso',
+                'in_nombre' => 'Nombre del curso',
+                'in_descripcion' => 'Descripción del curso',
+                'in_categoria' => 'Categoría del curso',
             ]
         );
 
