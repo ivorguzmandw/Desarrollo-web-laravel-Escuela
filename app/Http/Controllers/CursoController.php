@@ -34,15 +34,51 @@ class CursoController extends Controller
     // Por medio de la  variable $request la clase Request se reciben los datos del formulario y el metodo dataFormCursos se utiliza para procesarlos y guardarlos en la base de datos Gracias al objeto Request y el modelo Curso  laravel por medio de su ORM Eloquent realza las operaciones SQL de base de datos tras banbalinas.
     public function dataFormCursos(Request $request)
     {
-        return $request; // devuelve todos los datos del formulario 
+
+        /* 
+         ### ¿Qué hace cada parte?
+
+         1. **`$request->validate(...)`** recibe los datos enviados por el formulario y los comprueba.
+
+         2. **El primer arreglo** define las reglas. Por ejemplo, `'in_nombre' => ['required', 'string']` indica que el campo `in_nombre` es obligatorio (`required`) y debe ser texto (`string`). Los nombres deben coincidir con los atributos `name` del formulario.
+
+        3. **El segundo arreglo, `[]`**, sería para escribir mensajes personalizados para reglas concretas. Está vacío porque se siguen usando los mensajes generales de Laravel, como “El campo :attribute es obligatorio”.
+
+        4. **El tercer arreglo** define qué nombre mostrar en esos mensajes:
+        - `in_nombre` se muestra como `nombre del curso`.
+        - `in_descripcion` se muestra como `descripción del curso`.
+        - `in_categoria` se muestra como `categoría del curso`.
+
+        Por eso, si falta el nombre, Laravel sustituye `:attribute` y mostraría **“El campo nombre del curso es obligatorio.”** El campo sigue llamándose `in_nombre` en el formulario y en el controlador; solo cambia su etiqueta en el mensaje.
+
+         Si alguna regla falla, Laravel vuelve al formulario con los errores. Si todas pasan, el resultado validado queda en `$validated`, y puedes seguir usando, por ejemplo, `$validated['in_nombre']`.*/
+        $validated = $request->validate(
+            [
+                'in_nombre' => ['required', 'string'],
+                'in_descripcion' => ['required', 'string'],
+                'in_categoria' => ['required', 'string'],
+            ],
+
+            // este  se ralizaria en forma global para todos los formularios de la aplicacion, pero se deja vacio para que se realice en forma local solo dentr del formulario que invoque este metodo por medio de su atributo name, en este caso el formulario de cursos.blade.php
+            [],
+
+            
+            // se realiza en forma local solo dentr del formulario que invoque este metodo por medio de su atributo name, en este caso el formulario de cursos.blade.php
+            [
+                'in_nombre' => 'nombre del curso',
+                'in_descripcion' => 'descripción del curso',
+                'in_categoria' => 'categoría del curso',
+            ]
+        );
+
+        // aqui se crea un 
         $curso = new Curso;
-        // return $curso; // devuelve todos los datos del objeto curso antes de poblarlo por medio del modelo 
-        $curso->nombre = $request->in_nombre;
-        $curso->descripcion = $request->in_descripcion;
-        $curso->categoria = $request->in_categoria;
-        //$curso->save(); // salva el modelo en la base de datos
-        return $curso; // devuelve todos los datos del objeto curso despues de poblarlo por medio del modelo 
-        return redirect()->route('cursos.show', $curso->id); // redirecciona a la ruta show del curso creado
+        $curso->nombre = $validated['in_nombre'];
+        $curso->descripcion = $validated['in_descripcion'];
+        $curso->categoria = $validated['in_categoria'];
+        $curso->save();
+
+        return redirect()->route('cursos.show', $curso->id);
     }
 
 
