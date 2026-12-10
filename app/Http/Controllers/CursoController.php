@@ -62,7 +62,7 @@ class CursoController extends Controller
             // este  se ralizaria en forma global para todos los formularios de la aplicacion, pero se deja vacio para que se realice en forma local solo dentr del formulario que invoque este metodo por medio de su atributo name, en este caso el formulario de cursos.blade.php
             [],
 
-            
+
             // se realiza en forma local solo dentr del formulario que invoque este metodo por medio de su atributo name, en este caso el formulario de cursos.blade.php
             [
                 'in_nombre' => 'nombre del curso',
@@ -93,9 +93,7 @@ class CursoController extends Controller
         return view('cursos.show', ['elcurso' => $curso]);
         return $curso;
     }
-
-
-
+    
     /* 
      // Para una aplicación Laravel, suele ser más profesional y cómodo usar
      //route model binding cuando la ruta representa un modelo: pero para señirnos a //curso usamos  la variabl $id 
