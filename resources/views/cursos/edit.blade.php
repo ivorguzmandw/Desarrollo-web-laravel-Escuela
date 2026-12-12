@@ -21,18 +21,28 @@
             @method('PUT') --}}
             <div class="formInput">
                 <label for="nombre">Nombre del curso</label>
-                <input type="text" name="in_nombre" id="id_nombre" value="{{$elcurso->nombre}}"
+                <input type="text" name="in_nombre" id="id_nombre" value="{{ old('in_nombre', $elcurso->nombre)}}"
                     placeholder="Nombre del curso">
+                @error('in_nombre')
+                <div class="text-danger">{{ $message }}</div>
+                @enderror
             </div>
             <div class="formInput">
-                <label for="descripcion">Descripcion del curso</label>
+                <label for="descripcion">Descripción del curso</label>
                 <textarea name="in_descripcion" id="id_descripcion" rows="5"
-                    placeholder="Descripcion del curso">{{$elcurso->descripcion}}</textarea>
+                {{-- El metodo old()  --}}
+                    placeholder="Descripción del curso">{{ old('in_descripcion', $elcurso->in_descripcion)}}</textarea>
+                @error('in_descripcion')
+                <div class="text-danger">{{ $message }}</div>
+                @enderror
             </div>
             <div class="formInput">
-                <label for="categoria">Categoria del curso</label>
-                <input type="text" name="in_categoria" id="id_categoria" value="{{$elcurso->categoria}}"
-                    placeholder="Categoria del curso">
+                <label for="categoria">Categoría del curso</label>
+                <input type="text" name="in_categoria" id="id_categoria" value="{{old('in_categoria', $elcurso->in_categoria)}}"
+                    placeholder="Categoría del curso">
+                @error('in_categoria')
+                <div class="text-danger">{{ $message }}</div>
+                @enderror
             </div>
             <button type="submit" class="btn btn-primary">Editar Curso</button>
         </form>
@@ -48,7 +58,7 @@
     .formInput label {
         font-weight: bold;
         margin-bottom: 5px;
-        width: 200px;
+        width: 250px;
     }
 
     .container {

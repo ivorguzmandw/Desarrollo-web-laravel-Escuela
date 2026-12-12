@@ -30,8 +30,8 @@
 <label for="in_descripcion">Descripción del curso</label>
                 {{-- <textarea name="in_descripcion" id="in_descripcion" rows="5" placeholder="Descripción del curso"
                     required>{{ old('in_descripcion') }}</textarea> --}}
-                <textarea name="in_descripcion" id="in_descripcion" rows="5"
-placeholder="Descripción del curso">{{ old('in_descripcion') }}</textarea>
+<textarea name="in_descripcion" id="in_descripcion" rows="5"
+                    placeholder="Descripción del curso">{{ old('in_descripcion') }}</textarea>
                 @error('in_descripcion')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
@@ -39,7 +39,7 @@ placeholder="Descripción del curso">{{ old('in_descripcion') }}</textarea>
             <div class="formInput">
                 <label for="in_categoria">Categoría del curso</label>
                 {{-- <input type="text" name="in_categoria" id="in_categoria" value="{{ old('in_categoria') }}"
-                    placeholder="Categoria del curso" required> --}}
+placeholder="Categoría del curso" required> --}}
                 <input type="text" name="in_categoria" id="in_categoria" value="{{ old('in_categoria') }}"
 placeholder="Categoría del curso">
                 @error('in_categoria')
