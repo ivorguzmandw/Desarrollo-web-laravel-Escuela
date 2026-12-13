@@ -15,8 +15,8 @@
         {{-- El atributo html action utiliza el metodo route para --}}
         {{-- El metodo route --}}
         <form action="{{route("cursos.update",$elcurso->id)}}"method="POST">
-            <input type="hidden" name="_method" value="PUT"> {{-- Com HTML Nativo --}}
-            <input type="hidden" name="_token" value="{{ csrf_token() }}">{{-- Com HTML Nativo --}}
+            <input type="hidden" name="_method" value="PUT"> {{--@method('PUT')  Com HTML Nativo --}}
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">{{-- @csrf Com HTML Nativo --}}
             {{-- @csrf
             @method('PUT') --}}
             <div class="formInput">
