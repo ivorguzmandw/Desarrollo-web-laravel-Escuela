@@ -9,40 +9,30 @@
 <div class="container">
     <h3>Bienvenidos a la página Create (Formulario de crear cursos)</h1>
 
-        {{-- El Atributo html action utiliza el metodo route para mandar el contenido de los campos de tipo input
-        identificados con el atributo name del html al metodo dataFormCursos del controlador que se encarga de procesar
-        los datos y guardarlos en la base de datos por medio del metodo save() --}}
-        <form action="{{route('cursos.dataFormCursos')}}" method="POST">
+        <form action="{{ route('cursos.store') }}" method="POST">
             {{-- Formulario de Cusrsos --}}
             @csrf
             <div class="formInput">
-                <label for="in_nombre">Nombre del curso</label>
-                {{-- <input type="text" name="in_nombre" id="in_nombre" value="{{ old('in_nombre') }}"
-                    placeholder="Nombre del curso" required>
-                --}}
-                <input type="text" name="in_nombre" id="in_nombre" value="{{ old('in_nombre') }}"
+                <label for="nombre">Nombre del curso</label>
+                <input type="text" name="nombre" id="nombre" value="{{ old('nombre') }}"
                     placeholder="Nombre del curso">
-                @error('in_nombre')
+                @error('nombre')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
             <div class="formInput">
-<label for="in_descripcion">Descripción del curso</label>
-                {{-- <textarea name="in_descripcion" id="in_descripcion" rows="5" placeholder="Descripción del curso"
-                    required>{{ old('in_descripcion') }}</textarea> --}}
-<textarea name="in_descripcion" id="in_descripcion" rows="5"
-                    placeholder="Descripción del curso">{{ old('in_descripcion') }}</textarea>
-                @error('in_descripcion')
+                <label for="descripcion">Descripción del curso</label>
+                <textarea name="descripcion" id="descripcion" rows="5"
+                    placeholder="Descripción del curso">{{ old('descripcion') }}</textarea>
+                @error('descripcion')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
             <div class="formInput">
-                <label for="in_categoria">Categoría del curso</label>
-                {{-- <input type="text" name="in_categoria" id="in_categoria" value="{{ old('in_categoria') }}"
-placeholder="Categoría del curso" required> --}}
-                <input type="text" name="in_categoria" id="in_categoria" value="{{ old('in_categoria') }}"
-placeholder="Categoría del curso">
-                @error('in_categoria')
+                <label for="categoria">Categoría del curso</label>
+                <input type="text" name="categoria" id="categoria" value="{{ old('categoria') }}"
+                    placeholder="Categoría del curso">
+                @error('categoria')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>

@@ -14,33 +14,30 @@
         {{-- Formulario de Cusrsos --}}
         {{-- El atributo html action utiliza el metodo route para --}}
         {{-- El metodo route --}}
-        <form action="{{route("cursos.update",$elcurso->id)}}"method="POST">
-            <input type="hidden" name="_method" value="PUT"> {{--@method('PUT')  Com HTML Nativo --}}
-            <input type="hidden" name="_token" value="{{ csrf_token() }}">{{-- @csrf Com HTML Nativo --}}
-            {{-- @csrf
-            @method('PUT') --}}
+        <form action="{{ route('cursos.update', $elcurso->id) }}" method="POST">
+            @csrf
+            @method('PUT')
             <div class="formInput">
                 <label for="nombre">Nombre del curso</label>
-                <input type="text" name="in_nombre" id="id_nombre" value="{{ old('in_nombre', $elcurso->nombre)}}"
+                <input type="text" name="nombre" id="nombre" value="{{ old('nombre', $elcurso->nombre) }}"
                     placeholder="Nombre del curso">
-                @error('in_nombre')
+                @error('nombre')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
             <div class="formInput">
                 <label for="descripcion">Descripción del curso</label>
-                <textarea name="in_descripcion" id="id_descripcion" rows="5"
-                {{-- El metodo old()  --}}
-                    placeholder="Descripción del curso">{{ old('in_descripcion', $elcurso->in_descripcion)}}</textarea>
-                @error('in_descripcion')
+                <textarea name="descripcion" id="descripcion" rows="5"
+                    placeholder="Descripción del curso">{{ old('descripcion', $elcurso->descripcion) }}</textarea>
+                @error('descripcion')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
             <div class="formInput">
                 <label for="categoria">Categoría del curso</label>
-                <input type="text" name="in_categoria" id="id_categoria" value="{{old('in_categoria', $elcurso->in_categoria)}}"
+                <input type="text" name="categoria" id="categoria" value="{{ old('categoria', $elcurso->categoria) }}"
                     placeholder="Categoría del curso">
-                @error('in_categoria')
+                @error('categoria')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>

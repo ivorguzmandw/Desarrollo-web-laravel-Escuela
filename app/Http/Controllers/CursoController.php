@@ -20,22 +20,11 @@ class CursoController extends Controller
     {
         return view('cursos.create');
     }
-    // Laravel ejecuta DataFormCursoRequest antes de entrar al método.
-    public function dataFormCursos(DataFormCursoRequest $request)
+    public function store(DataFormCursoRequest $request)
     {
-          
-        // forma tradicional de crear un curso    
-        $curso = new Curso;
-        $curso->nombre = $request->in_nombre;
-        $curso->descripcion = $request->in_descripcion;
-        $curso->categoria = $request->in_categoria;
-        return $request;
-        $curso->save();
-        return redirect()->route('cursos.show', $curso->id);
-        
+        $curso = Curso::create($request->validated());
 
-        
-        
+        return redirect()->route('cursos.show', $curso->id);
     }
     public function show(int $id)
     {
@@ -56,10 +45,7 @@ class CursoController extends Controller
     {
         
         $curso = Curso::findOrFail($id);
-        $curso->nombre = $request->in_nombre;
-        $curso->descripcion = $request->in_descripcion;
-        $curso->categoria = $request->in_categoria;
-        $curso->save();
+        $curso->update($request->validated());
 
         return redirect()->route('cursos.show', $curso->id);
     }

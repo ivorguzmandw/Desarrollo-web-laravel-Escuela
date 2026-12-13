@@ -11,8 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 // Representa la tabla cursos en la base de datos escuela
 class Curso extends Model
 {
-     use HasFactory;
+    use HasFactory;
 
-     // forma 1 de hacer que se pueda hacer un insert masivo de datos en la tabla cursos.
-     //protected $fillable = ['nombre', 'descripcion', 'categoria'];
+    protected $fillable = ['nombre', 'descripcion', 'categoria'];
 }

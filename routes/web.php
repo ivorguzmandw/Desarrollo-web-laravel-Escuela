@@ -27,8 +27,7 @@ Route::controller(CursoController::class)->group(function(){
     Route::get('cursos', 'index')->name("cursos.index");
 
     Route::get('cursos/create', 'create')->name("cursos.create");
-    // El método post en Laravel se utiliza para enviar datos al servidor, generalmente a través de un formulario. En este caso, la ruta Route::post('cursos', 'dataFormCursos') define una ruta que acepta solicitudes HTTP POST para crear un nuevo curso. Cuando se envía un formulario a esta ruta, se invoca el método dataFormCursos() del CursoController, que procesa los datos enviados y crea un nuevo curso en la base de datos. Esta ruta es útil para manejar la lógica de creación de cursos en la aplicación.
-    Route::post('cursos', 'dataFormCursos')->name("cursos.dataFormCursos");
+    Route::post('cursos', 'store')->name('cursos.store');
 
     /* Route::get('cursos/{curso}', 'show_binding')->name('cursos.show'); */
     Route::get('cursos/{id}', 'show')->name("cursos.show");
