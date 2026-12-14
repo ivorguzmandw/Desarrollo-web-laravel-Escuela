@@ -20,12 +20,14 @@ class CursoController extends Controller
     {
         return view('cursos.create');
     }
+
     public function store(DataFormCursoRequest $request)
     {
         $curso = Curso::create($request->validated());
 
         return redirect()->route('cursos.show', $curso->id);
     }
+    
     public function show(int $id)
     {
         // findOrFail devuelve un error 404 si el curso no existe.
