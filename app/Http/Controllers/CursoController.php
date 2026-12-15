@@ -23,8 +23,10 @@ class CursoController extends Controller
 
     public function store(DataFormCursoRequest $request)
     {
-        $curso = Curso::create($request->validated());
 
+        $curso = Curso::create($request->all());
+        return [$curso->id, $request->all()];
+        return $request;
         return redirect()->route('cursos.show', $curso->id);
     }
     

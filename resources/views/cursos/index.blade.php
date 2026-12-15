@@ -22,7 +22,7 @@ plantilla. La doble llave hace que el resultado se muestre como HTML dentro del 
 
 Cuando se le pasa un modelo, como en `route("cursos.show", $curso)`, Laravel utiliza el identificador del curso parap
 generar una URL dinámica, como `/cursos/1`.     --}}
-    <a href="{{ route("cursos.create") }}"> Crear Cursos</a>
+    <a href="{{ route("cursos.create") }}"> Crear Curso  s</a>
     <br>
     <br>
 
