@@ -18,6 +18,7 @@ class Curso extends Model
     protected $fillable = ['nombre', 'descripcion', 'categoria'];
 
     /* 
-// metodo 2 usando $guarded para proteger el campo _token de asignación masiva
-protected $guarded = ['_token']; */
+    // metodo 2 usando $guarded para proteger el campo _token de asignación masiva
+    protected $guarded = ['_token'];
+    */
 }

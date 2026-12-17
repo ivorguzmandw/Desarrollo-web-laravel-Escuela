@@ -22,6 +22,7 @@ class DataFormCursoRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
+    // Permite definir las reglas de validación para los campos del formulario de creación o edición de un curso. Estas reglas aseguran que los datos enviados por el usuario cumplan con ciertos criterios antes de ser procesados por el controlador.
     public function rules(): array
     {
         return [
@@ -35,6 +36,7 @@ class DataFormCursoRequest extends FormRequest
     public function attributes(): array
     {
         // Estos nombres aparecen en los mensajes de error mostrados al usuario.
+        // Permite personalizar los nombres de los campos en los mensajes de error, haciendo que sean más comprensibles para el usuario final.
         return [
             'nombre' => 'Nombre del curso',
             'descripcion' => 'Descripción del curso',
@@ -42,9 +44,12 @@ class DataFormCursoRequest extends FormRequest
         ];
     }
 
+
+    // permite personalizar los mensajes de error para cada regla de validación
     public function messages(): array
     {
         return [
+            // funcina para personalizar los mensajes de error para cada regla de validación, proporcionando retroalimentación más clara y específica al usuario sobre los errores en el formulario. ejemplo: 'nombre.required' => 'El campo :attribute es obligatorio.' aqui se utiliza :attribute para referirse al nombre del campo que se está validando, lo que permite que el mensaje sea dinámico y aplicable a diferentes campos sin necesidad de escribir mensajes separados para cada uno. 
             'nombre.required' => 'El campo :attribute es obligatorio.',
             'nombre.string' => 'El campo :attribute debe ser un texto.',
             'nombre.max' => 'El campo :attribute no puede tener más de :max caracteres.',
