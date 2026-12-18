@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CursoController;
@@ -23,13 +25,25 @@ Route::get('cursos/{curso}',[CursoController::class,'show']);
 
 
 // group ()  Es un método que permite agrupar varias rutas bajo un mismo controlador, lo que facilita la organización y el mantenimiento del código. Al usar Route::controller(), se puede definir un conjunto de rutas que comparten el mismo controlador, evitando la repetición de la referencia al controlador en cada ruta individual. Esto 1igo sea más limpio y legible.
-Route::controller(CursoController::class)->group(function(){
+Route::controller(CursoController::class)->group(function () {
+
+    // El método get en Laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos', 'index') define una ruta que acepta solicitudes HTTP GET para mostrar una lista de cursos paginada, ordenada por ID en orden descendente. Cuando se accede a esta ruta, se invoca el método index() del CursoController, que generalmente devuelve una vista con la lista de cursos obtenida de la base de datos. Esta ruta es útil para permitir a los usuarios ver una lista de cursos existentes en la aplicación.
     Route::get('cursos', 'index')->name("cursos.index");
 
+    // El método get en Laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos/create', 'create') define una ruta que acepta solicitudes HTTP GET para mostrar un formulario de creación de un nuevo curso. Cuando se accede a esta ruta, se invoca el método create() del CursoController, que generalmente devuelve una vista con un formulario vacío para ingresar los datos del nuevo curso. Esta ruta es útil para permitir a los usuarios agregar nuevos cursos a la aplicación.
     Route::get('cursos/create', 'create')->name("cursos.create");
+
+    // El método post en Laravel se utiliza para enviar datos al servidor. En este caso, la ruta Route::post('cursos', 'store') define una ruta que acepta solicitudes HTTP POST para almacenar un nuevo curso en la base de datos. Cuando se envía una solicitud POST a esta ruta, se invoca el método store() del CursoController, que generalmente procesa los datos enviados desde un formulario y crea un nuevo registro en la base de datos. Esta ruta es útil para permitir a los usuarios agregar nuevos cursos a la aplicación.
     Route::post('cursos', 'store')->name('cursos.store');
 
-    /* Route::get('cursos/{curso}', 'show_binding')->name('cursos.show'); */
+    /*
+    // Este metodo utiliza el binding de rutas de laravel, que es una funcionalidad que permite inyectar automáticamente un modelo en una ruta basada en su ID. En este caso, la ruta Route::get('cursos/{curso}', 'show_binding') define una ruta que acepta solicitudes HTTP GET para mostrar los detalles de un curso específico identificado por su ID. Cuando se accede a esta ruta, se invoca el método show_binding() del CursoController, que recibe como parámetro un objeto del modelo Curso correspondiente al ID proporcionado en la URL. Esta ruta es útil para permitir a los usuarios ver la información detallada de un curso existente en la aplicación.
+    Route::get('cursos/{curso}', 'show_binding')->name('cursos.show');
+     */
+
+
+
+    //  El metodo get  en Laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos/{id}', 'show') define una ruta que acepta solicitudes HTTP GET para mostrar los detalles de un curso específico identificado por su ID. Cuando se accede a esta ruta, se invoca el método show() del CursoController, que generalmente devuelve una vista con la información detallada del curso correspondiente. Esta ruta es útil para permitir a los usuarios ver la información detallada de un curso existente en la aplicación.
     Route::get('cursos/{id}', 'show')->name("cursos.show");
 
 
@@ -38,24 +52,4 @@ Route::controller(CursoController::class)->group(function(){
 
     // El metodo put en laravel se utiliza para actualizar un recurso existente en el servidor. En este caso, la ruta Route::put('cursos/{id}/', 'update') define una ruta que acepta solicitudes HTTP PUT para actualizar un curso específico identificado por su ID en la base de datos. Cuando se envía una solicitud PUT a esta ruta, se invoca el método update() del CursoController, que se encarga de procesar los datos enviados y actualizar el curso correspondiente en la base de datos. Esta ruta es útil para manejar la lógica de actualización de cursos en la aplicación. En este caso como se menciona  la ctualización en la base de datos. 
     Route::put('cursos/{id}', 'update')->name('cursos.update');
-   
 });
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
