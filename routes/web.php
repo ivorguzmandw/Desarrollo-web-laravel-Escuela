@@ -30,7 +30,7 @@ Route::controller(CursoController::class)->group(function () {
     // El método get en Laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos', 'index') define una ruta que acepta solicitudes HTTP GET para mostrar una lista de cursos paginada, ordenada por ID en orden descendente. Cuando se accede a esta ruta, se invoca el método index() del CursoController, que generalmente devuelve una vista con la lista de cursos obtenida de la base de datos. Esta ruta es útil para permitir a los usuarios ver una lista de cursos existentes en la aplicación.
     Route::get('cursos', 'index')->name("cursos.index");
 
-    
+
 
     // El método get en Laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos/create', 'create') define una ruta que acepta solicitudes HTTP GET para mostrar un formulario de creación de un nuevo curso. Cuando se accede a esta ruta, se invoca el método create() del CursoController, que generalmente devuelve una vista con un formulario vacío para ingresar los datos del nuevo curso. Esta ruta es útil para permitir a los usuarios agregar nuevos cursos a la aplicación.
     Route::get('cursos/create', 'create')->name("cursos.create");
@@ -55,7 +55,7 @@ Route::controller(CursoController::class)->group(function () {
 
 
 
-    // El método get en Laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos/{id}/edit', 'edit') define una ruta que acepta solicitudes HTTP GET para mostrar un formulario de edición de un curso específico identificado por su ID. Cuando se accede a esta ruta, se invoca el método edit() del CursoController, que generalmente devuelve una vista con un formulario prellenado con los datos del curso correspondiente. Esta ruta es útil para permitir a los usuarios editar la información de un curso existente en la aplicación.
+    // El método get en Laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos/{id}/edit', 'edit') define una ruta que acepta solicitudes HTTP GET para mostrar un formulario de edición de un curso específico identificado por su ID. Cuando se accede a esta ruta, se invoca el método edit() del CursoController, que devuelve una vista con un formulario prellenado con los datos del curso correspondiente. Esta ruta es útil para permitir a los usuarios editar la información de un curso existente en la aplicación.
     Route::get('cursos/{id}/edit', 'edit')->name("cursos.edit");
 
 
