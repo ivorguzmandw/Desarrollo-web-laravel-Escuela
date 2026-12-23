@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('cursos', function (Blueprint $table) {  
             $table->id();
             $table->string('nombre');
+            $table->string('slug');// termino que se utliza para nombrar la  url relativa de un recurso en los cms, en este caso el curso
             $table->text('descripcion');
             $table->text('categoria');
             $table->timestamps();

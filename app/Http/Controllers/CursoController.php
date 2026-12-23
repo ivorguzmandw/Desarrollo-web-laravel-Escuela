@@ -31,9 +31,6 @@ class CursoController extends Controller
     {
         $curso = Curso::create($request->all());
         return redirect()->route('cursos.show', $curso->id);
-
-        return [$curso->id, $request->all()];
-        return $request;
     }
 
     // Este metodo se encarga de mostrar los detalles de un curso específico identificado por su ID. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, devuelve la vista 'cursos.show' y pasa el objeto del curso a la vista utilizando un array asociativo con la clave 'elcurso'. (Se podria usar la funcion compact(), pero se esta trabajabdo con  un array asociativo por motivos de aprendizaje y asi comparar las dos formas de realizar esta opreracion). Esta funcionalidad es útil para permitir a los usuarios ver la información detallada de un curso existente en la aplicación.
@@ -65,13 +62,19 @@ class CursoController extends Controller
         return redirect()->route('cursos.show', $curso->id);
     }
 
+    // Este metodo se encarga de eliminar un curso específico identificado por su ID en la base de datos. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, llama al método delete(). Este metodo El método delete() es heredado de Illuminate\Database\Eloquent\Model de Laravel  , se encuentra  para eliminar el curso de la base de datos. Finalmente, redirige al usuario a la lista de cursos utilizando la ruta 'cursos.index'. Esta funcionalidad es útil para permitir a los usuarios eliminar cursos existentes en la aplicación.
+    public function delete(int $id)
+    {
+        $curso = Curso::findOrFail($id);
+        return view('cursos.delete', compact('curso'));
+    }
+
 
     // Este metodo se encarga de eliminar un curso específico identificado por su ID en la base de datos. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, llama al método delete(). Este metodo El método delete() es heredado de Illuminate\Database\Eloquent\Model de Laravel  , se encuentra  para eliminar el curso de la base de datos. Finalmente, redirige al usuario a la lista de cursos utilizando la ruta 'cursos.index'. Esta funcionalidad es útil para permitir a los usuarios eliminar cursos existentes en la aplicación.
     public function destroy(int $id)
     {
         $curso = Curso::findOrFail($id);
         $curso->delete();
-
         return redirect()->route('cursos.index');
     }
 }
