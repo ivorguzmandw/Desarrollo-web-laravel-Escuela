@@ -16,11 +16,13 @@
     <p> Categoría del curso: {{ $elcurso->categoria }}</p>
 
 
-    <a href="{{route('cursos.edit',$elcurso->id)}}">Editar curso</a>
+    {{-- <a href="{{route('cursos.edit',$elcurso->id)}}">Editar curso</a> --}}
+    <a href="{{route('cursos.edit',$elcurso)}}">Editar curso</a>
     <br>
     <br>
     <br>
-    <form action="{{ route('cursos.delete', $elcurso->id) }}" method="POST">
+    {{-- <form action="{{ route('cursos.delete', $elcurso->id) }}" method="POST"> --}}
+    <form action="{{ route('cursos.delete', $elcurso) }}" method="POST">
         @csrf
         @method('DELETE')
         <button type="submit" class="btn btn-danger">Eliminar Curso</button>

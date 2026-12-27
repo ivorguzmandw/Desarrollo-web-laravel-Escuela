@@ -14,7 +14,8 @@
         {{-- Formulario de Cusrsos --}}
         {{-- El atributo html action utiliza el metodo route para --}}
         {{-- El metodo route --}}
-        <form action="{{ route('cursos.destroy', $curso->id) }}" method="POST">
+       {{--  <form action="{{ route('cursos.destroy', $curso->id) }}" method="POST"> --}}
+        <form action="{{ route('cursos.destroy', $curso) }}" method="POST">
             @csrf
             @method('DELETE')
             <div class="formInput">

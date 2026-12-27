@@ -14,7 +14,8 @@
         {{-- Formulario de Cusrsos --}}
         {{-- El atributo html action utiliza el metodo route para --}}
         {{-- El metodo route --}}
-        <form action="{{ route('cursos.update', $elcurso->id) }}" method="POST">
+       {{--  <form action="{{ route('cursos.update', $elcurso->id) }}" method="POST"> --}}
+        <form action="{{ route('cursos.update', $elcurso) }}" method="POST">
             @csrf
             @method('PUT')
             <div class="formInput">

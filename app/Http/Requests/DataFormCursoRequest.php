@@ -26,8 +26,8 @@ class DataFormCursoRequest extends FormRequest
     {
         return [
             // required: obligatorio; string: texto; min/max: longitud permitida.
-            'nombre' => 'required|string|max:60|min:3',
-            'descripcion' => 'required|string|max:150|min:3',
+            'nombre' => 'required|string|max:70|min:3',
+            'descripcion' => 'required|string|max:250|min:3',
             'categoria' => 'required|string|min:3',
         ];
     }

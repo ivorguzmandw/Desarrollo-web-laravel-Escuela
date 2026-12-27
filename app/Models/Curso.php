@@ -17,4 +17,11 @@ class Curso extends Model
 
     // El atributo $fillable es un arreglo que define los campos que se pueden asignar de manera masiva (mass assignment) al crear o actualizar un registro en la base de datos. En este caso, los campos 'nombre', 'descripcion' y 'categoria' son los únicos que se pueden asignar de manera masiva al crear o actualizar un curso. Esto ayuda a proteger la aplicación contra ataques de asignación masiva, ya que solo los campos especificados en $fillable pueden ser modificados a través de solicitudes HTTP.
     protected $fillable = ['nombre', 'descripcion', 'categoria'];
+
+
+    public function getRouteKeyName(): string{
+        
+        // Se utiliza para indicar que la clave de ruta para el modelo Curso es el campo 'slug' en lugar del campo 'id'. Esto permite que las rutas que utilizan el modelo Curso puedan utilizar el valor del campo 'slug' en lugar del valor del campo 'id' para identificar un curso específico. Por ejemplo, en lugar de acceder a un curso mediante su ID (por ejemplo, /cursos/1), se puede acceder a él mediante su slug (por ejemplo, /cursos/curso-de-laravel). Esto es útil para mejorar la legibilidad de las URLs y hacerlas más amigables para los usuarios y motores de búsquedaYa que los slugs suelen ser más descriptivos y fáciles de recordar que los IDs numéricos.
+        return 'slug'; 
+    }
 }

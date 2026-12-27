@@ -28,9 +28,13 @@ generar una URL dinámica, como `/cursos/1`.     --}}
 
     <ul>
         @foreach ($cursos as $curso)
-            <li>Id : {{ $curso->id }} ==> <a href="{{ route("cursos.show", $curso) }}"> Ver temario del Curso</a></li>
-            <li>NOMBRE DEL CURSO : {{ $curso->nombre }} ==> <a href="{{ route("cursos.show", $curso) }}"> Ver Inscripciones
-                    al curso</a>
+{{-- <li>Id : {{ $curso->id }} ==> <a href="{{ route(" cursos.show", $curso->id) }}"> Ver temario del Curso</a></li>
+        --}}
+        <li>Id : {{ $curso->id }}
+        <li>NOMBRE DEL CURSO : {{ $curso->nombre }} ==> <a href="{{ route("cursos.show", $curso) }}"> Ver detalles
+                al curso</a>
+{{-- <li>NOMBRE DEL CURSO : {{ $curso->nombre }} ==> <a href="{{ route(" cursos.show", $curso->id) }}"> Ver
+                    Inscripciones --}}
             </li>
             <br>
         @endforeach

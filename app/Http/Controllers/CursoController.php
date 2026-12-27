@@ -34,46 +34,52 @@ class CursoController extends Controller
     }
 
     // Este metodo se encarga de mostrar los detalles de un curso específico identificado por su ID. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, devuelve la vista 'cursos.show' y pasa el objeto del curso a la vista utilizando un array asociativo con la clave 'elcurso'. (Se podria usar la funcion compact(), pero se esta trabajabdo con  un array asociativo por motivos de aprendizaje y asi comparar las dos formas de realizar esta opreracion). Esta funcionalidad es útil para permitir a los usuarios ver la información detallada de un curso existente en la aplicación.
-    public function show(int $id)
+    /*  public function show(int $id) */
+    public function show(Curso $curso)
     {
+        //public function show(int $id)
         // findOrFail devuelve un error 404 si el curso no existe.
-        $curso = Curso::findOrFail($id);
-
+        // $curso = Curso::findOrFail($id);
+        // return  $curso;
         return view('cursos.show', ['elcurso' => $curso]);
     }
 
 
     // Este metodo se encarga de mostrar un formulario de edición para un curso específico identificado por su ID. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, devuelve la vista 'cursos.edit' Luego, llama al método edit() que es heredado de Illuminate\Database\Eloquent\Model de Laravel, y su funciion es actualizar los datos del curso con los valores validados del formulario. Finalmente, redirige al usuario a la vista del curso actualizado utilizando la ruta 'cursos.show'. Esta funcionalidad es útil para permitir a los usuarios modificar la información de cursos existentes en la aplicación. Se utiliza la funcion compact() que es de PHP y su labor  es crear un array asociativo a partir de las variables pasadas como argumentos. En este caso, compact('elcurso') crea un array con una clave 'elcurso' y su valor correspondiente, que es el objeto del curso obtenido de la base de datos. Este array se pasa a la vista 'cursos.edit', lo que permite que la vista acceda a los datos del curso para mostrarlos en el formulario de edición.
-    public function edit(int $id)
+    /*  public function edit(int $id) */
+    public function edit(Curso $curso)
     {
-        $elcurso = Curso::findOrFail($id);
-
+        // $elcurso = Curso::findOrFail($id);
+        //  return view('cursos.edit', compact('elcurso'));
+        $elcurso = $curso;
         return view('cursos.edit', compact('elcurso'));
     }
 
 
     // Este metodo se encarga de actualizar un curso específico identificado por su ID en la base de datos. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, llama al método update() que es heredado de Illuminate\Database\Eloquent\Model de Laravel, y su funciion es actualizar los datos del curso con los valores validados del formulario. Finalmente, redirige al usuario a la vista del curso actualizado utilizando la ruta 'cursos.show'. Esta funcionalidad es útil para permitir a los usuarios modificar la información de cursos existentes en la aplicación.
-    public function update(DataFormCursoRequest $request, int $id)
+    /* public function update(DataFormCursoRequest $request, int $id) */
+    public function update(DataFormCursoRequest $request, Curso $curso)
     {
-
+        /* 
         $curso = Curso::findOrFail($id);
         $curso->update($request->validated());
-
         return redirect()->route('cursos.show', $curso->id);
-    }
+        */
 
+        $curso->update($request->validated());
+        return redirect()->route('cursos.show', $curso);
+    }
+  
     // Este metodo se encarga de eliminar un curso específico identificado por su ID en la base de datos. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, llama al método delete(). Este metodo El método delete() es heredado de Illuminate\Database\Eloquent\Model de Laravel  , se encuentra  para eliminar el curso de la base de datos. Finalmente, redirige al usuario a la lista de cursos utilizando la ruta 'cursos.index'. Esta funcionalidad es útil para permitir a los usuarios eliminar cursos existentes en la aplicación.
-    public function delete(int $id)
+    public function delete(Curso $curso)
     {
-        $curso = Curso::findOrFail($id);
         return view('cursos.delete', compact('curso'));
     }
 
 
-    // Este metodo se encarga de eliminar un curso específico identificado por su ID en la base de datos. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, llama al método delete(). Este metodo El método delete() es heredado de Illuminate\Database\Eloquent\Model de Laravel  , se encuentra  para eliminar el curso de la base de datos. Finalmente, redirige al usuario a la lista de cursos utilizando la ruta 'cursos.index'. Esta funcionalidad es útil para permitir a los usuarios eliminar cursos existentes en la aplicación.
-    public function destroy(int $id)
+    // El metodo destroy() es el encargado de eliminar un curso específico identificado por su ID en la base de datos. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, llama al método delete() que es heredado de Illuminate\Database\Eloquent\Model de Laravel, y su función es eliminar el curso de la base de datos. Finalmente, redirige al usuario a la lista de cursos utilizando la ruta 'cursos.index'. Esta funcionalidad es útil para permitir a los usuarios eliminar cursos existentes en la aplicación.
+    public function destroy(Curso $curso)
     {
-        $curso = Curso::findOrFail($id);
         $curso->delete();
         return redirect()->route('cursos.index');
     }
