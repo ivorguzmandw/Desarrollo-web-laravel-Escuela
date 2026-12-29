@@ -19,6 +19,8 @@ class Curso extends Model
     protected $fillable = ['nombre', 'descripcion', 'categoria'];
 
 
+
+    // El metodo getRouteKeyName() es un método que se utiliza para indicar qué campo del modelo se debe utilizar como clave de ruta en lugar del campo 'id' predeterminado. En este caso, se indica que la clave de ruta para el modelo Curso es el campo 'slug'. Esto permite que las rutas que utilizan el modelo Curso puedan utilizar el valor del campo 'slug' en lugar del valor del campo 'id' para identificar un curso específico. Por ejemplo, en lugar de acceder a un curso mediante su ID (por ejemplo, /cursos/1), se puede acceder a él mediante su slug (por ejemplo, /cursos/curso-de-laravel). Esto es útil para mejorar la legibilidad de las URLs y hacerlas más amigables para los usuarios y motores de búsqueda, ya que los slugs suelen ser más descriptivos y fáciles de recordar que los IDs numéricos. 
     public function getRouteKeyName(): string{
         
         // Se utiliza para indicar que la clave de ruta para el modelo Curso es el campo 'slug' en lugar del campo 'id'. Esto permite que las rutas que utilizan el modelo Curso puedan utilizar el valor del campo 'slug' en lugar del valor del campo 'id' para identificar un curso específico. Por ejemplo, en lugar de acceder a un curso mediante su ID (por ejemplo, /cursos/1), se puede acceder a él mediante su slug (por ejemplo, /cursos/curso-de-laravel). Esto es útil para mejorar la legibilidad de las URLs y hacerlas más amigables para los usuarios y motores de búsquedaYa que los slugs suelen ser más descriptivos y fáciles de recordar que los IDs numéricos.

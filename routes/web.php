@@ -56,10 +56,10 @@ Route::controller(CursoController::class)->group(function () {
 
 
 
-
     // El metodo get en laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos/{id}/edit', 'edit') define una ruta que acepta solicitudes HTTP GET para mostrar un formulario de edición de un curso específico identificado por su ID. Cuando se accede a esta ruta, se invoca el método edit() del CursoController, que generalmente devuelve una vista con un formulario prellenado con los datos del curso correspondiente. Esta ruta es útil para permitir a los usuarios modificar la información de cursos existentes en la aplicación.
     /* Route::get('cursos/{id}/edit', 'edit')->name('cursos.edit'); */
     Route::get('cursos/{curso}/edit', 'edit')->name('cursos.edit');
+
 
 
 
@@ -67,13 +67,19 @@ Route::controller(CursoController::class)->group(function () {
     /* Route::put('cursos/{id}', 'update')->name('cursos.update'); */
     Route::put('cursos/{curso}', 'update')->name('cursos.update');
 
+ 
+
 
     // El metodo get en laravel se utiliza para obtener datos del servidor. En este caso, la ruta Route::get('cursos/{id}/delete', 'delete') define una ruta que acepta solicitudes HTTP GET para mostrar un formulario de confirmación de eliminación de un curso específico identificado por su ID. Cuando se accede a esta ruta, se invoca el método delete() del CursoController, que generalmente devuelve una vista con un formulario que solicita al usuario confirmar la eliminación del curso correspondiente. Esta ruta es útil para permitir a los usuarios eliminar cursos existentes en la aplicación.
     /* Route::get('cursos/{id}/delete', 'delete')->name('cursos.delete'); */
     Route::get('cursos/{curso}/delete', 'delete')->name('cursos.delete');
 
 
+
+
     // El metodo delete en laravel se utiliza para eliminar un recurso existente en el servidor. En este caso, la ruta Route::delete('cursos/{id}/delete', 'destroy') define una ruta que acepta solicitudes HTTP DELETE para eliminar un curso específico  de la base de datos. Cuando se envía una solicitud DELETE a esta ruta, se invoca el método destroy()  del CursoController, que se encarga de eliminar el curso correspondiente de la base de datos. Esta ruta es útil para manejar la lógica de eliminación de cursos en la aplicación.
     /*     Route::delete('cursos/{id}/delete', 'destroy')->name('cursos.destroy'); */
     Route::delete('cursos/{curso}/delete', 'destroy')->name('cursos.destroy');
+
+
 });
