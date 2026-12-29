@@ -33,7 +33,7 @@ class CursoController extends Controller
         return redirect()->route('cursos.show', $curso->id);
     }
 
-    // Este metodo se encarga de mostrar los detalles de un curso específico identificado por su ID. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, devuelve la vista 'cursos.show' y pasa el objeto del curso a la vista utilizando un array asociativo con la clave 'elcurso'. (Se podria usar la funcion compact(), pero se esta trabajabdo con  un array asociativo por motivos de aprendizaje y asi comparar las dos formas de realizar esta opreracion). Esta funcionalidad es útil para permitir a los usuarios ver la información detallada de un curso existente en la aplicación.
+    // Este metodo se encarga de mostrar los detalles de un curso específico identificado por su ID. Cuando se invoca este método, primero busca el curso correspondiente utilizando el método findOrFail(), que devuelve un error 404 si el curso no existe. Luego, devuelve la vista 'cursos.show' y pasa el objeto del curso a la vista utilizando un array asociativo con la clave 'elcurso'. (Se podria usar la funcion compact(), pero se esta trabajabdo con  un array asociativo por motivos de aprendizaje y asi comparar las dos formas de realizar esta opreracion). Esta funcionalidad es útil para permitir a los usuarios ver la información detallada de un curso exist   ente en la aplicación.
     /*  public function show(int $id) */
     public function show(Curso $curso)
     {
