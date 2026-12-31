@@ -7,7 +7,11 @@ use App\Http\Controllers\CursoController;
 use Illuminate\Support\Facades\Route;
 
 // Aqui se define la ruta para la página de inicio, que utiliza el controlador HomeController. Cuando un usuario accede a la raíz del sitio web ('/'), se invoca el método  __invoke() Simplifica rutas con una única acción: HomeController, que su unica funciòn es devolver la vista 'welcome' que laravel por defecto crea en la carpeta 'resources/views'. Nota: Esta ruta es útil para mostrar una página de bienvenida o información general a los usuarios que visitan la aplicación..
-Route::get('/', HomeController::class);
+Route::get('/', HomeController::class)->name('home');
+
+
+// Aqui como la vista no  interactua con base de datos no se coloca ruta de controlador, sino que se define directamente la ruta para la página 'nosotros', que devuelve la vista 'cursos.nosotros'. Cuando un usuario accede a la ruta '/nosotros', se muestra la vista correspondiente sin necesidad de pasar por un controlador. Esta ruta es útil para mostrar información estática sobre la empresa, el equipo o cualquier otro contenido relevante para los usuarios que visitan la aplicación.
+Route::view('nosotros', 'cursos.nosotros')->name('cursos.nosotros');
 
 
 // Ruta para la página de inicio que esta ereperesentado por el metodo home del controlador HomeController. Cuando se accede a la ruta '/home', se invoca el método home() del HomeController, que devuelve la vista 'home'welcome que laravel por defecto crea en la carpeta 'resources/views'. Esta ruta es útil para mostrar una página de bienvenida o información general a los usuarios que visitan la aplicación.

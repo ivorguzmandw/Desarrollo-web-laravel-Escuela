@@ -6,6 +6,8 @@
 
 
 @section('content')
- <h1>Bienvenidos a la pàgina Home de cursos</h1>
+ <h1>Bienvenidos a la pàgina de diseño Home de cursos</h1>
+
+	</body>
 @endsection
  
